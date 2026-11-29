@@ -1,0 +1,5 @@
+# Write cache of network and FUSE filesystems (NFS, CIFS, sshfs, rclone...)
+# limited to 64 MiB: see /usr/lib/udev/packarch-network-cache.
+# Their backing devices are anonymous ("0:N"); local disks have their own
+# (major:minor, btrfs-N) and keep the global limit.
+ACTION=="add", SUBSYSTEM=="bdi", KERNEL=="0:*", RUN+="/usr/lib/udev/packarch-network-cache %k"

@@ -74,10 +74,15 @@
 #   in single quotes (/etc/default/grub of the CachyOS installer) to the
 #   packarch theme: only the bare and double-quoted forms matched, a CachyOS
 #   system converted to Packarch kept the cachyos theme (2026-11-23)
+# - 1.0-26: write cache of network and FUSE filesystems (NFS, CIFS, sshfs...)
+#   limited to 64 MiB (udev rule 60-packarch-network-cache): on NFS a stat()
+#   waits for all the pending data of the file, and Thunar froze up to 14 s
+#   on each change of the file it was copying to a share (less than 1 s now,
+#   at the same speed); lower limits (FUSE) are kept
 
 pkgname=packarch-system-settings
 pkgver=1.0
-pkgrel=25
+pkgrel=26
 pkgdesc="System settings of Packarch (LightDM, X server, menu entries, cachy-update, os-release)"
 arch=('any')
 url="https://github.com/packarch/myrepo-pkgs"

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Limits the write cache of a network or FUSE filesystem to 64 MiB
+# (60-packarch-network-cache.rules; argument: its backing device, "0:N").
+#
+# On NFS, a stat() asking for the modification time (GLib, so Thunar)
+# waits until all the pending data of the file has reached the server.
+# With the global limit (vm.dirty_ratio, gigabytes on a machine with a lot
+# of memory) Thunar froze up to 14 s on each change of the file it was
+# copying to an NFS share; with 64 MiB, less than a second, at the same
+# speed (~275 MB/s, limit of the server). strict_limit: the limit applies
+# even below the global threshold.
+#
+# A lower limit is kept: FUSE sets its own (1 % of the memory).
+
+limit=67108864
+bdi=/sys/class/bdi/$1
+
+[ -w "$bdi/max_bytes" ] || exit 0
+current=$(cat "$bdi/max_bytes")
+if [ "$current" -eq 0 ] || [ "$current" -gt "$limit" ]; then
+	echo "$limit" >"$bdi/max_bytes"
+fi
+echo 1 >"$bdi/strict_limit"
