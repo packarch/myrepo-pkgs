@@ -98,9 +98,13 @@
 # 1.4.18-1: the title bar of a moved window stays reachable: it no longer
 #          goes under a panel (waybar is above the windows) or off the
 #          screen, whatever the edge resistance
+# 1.4.19-1: a frozen client is no longer disconnected (Thunar closed during
+#          copies to an NFS share): 1 MiB output buffer per client, pointer
+#          motion held back while a client does not answer the xdg ping;
+#          frozen clients and disconnections in the log
 
 pkgname=packarch-desktop
-pkgver=1.4.18
+pkgver=1.4.19
 pkgrel=1
 pkgdesc="Wayland stacking compositor of the Packarch desktop (packarch)"
 arch=('x86_64')
