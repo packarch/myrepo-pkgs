@@ -1,6 +1,6 @@
 # Maintainer: Antidote1911
 pkgname=jellypass
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Gestionnaire de mots de passe chiffré (Qt 6 / Botan) avec gestion des comptes Jellyfin'
 arch=('x86_64')
