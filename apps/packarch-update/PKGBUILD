@@ -4,7 +4,9 @@
 # a fork of Arch-Update (Robin Candau, GPL-3.0-or-later), renamed, with the
 # Packarch icons, a configurable check interval (CheckInterval, --interval,
 # "Fréquence des vérifications" menu of the applet; 10 minutes by default) and
-# yay used before paru; no Arch news check before updating (ShowNews option, 5.0.1).
+# yay used before paru; no Arch news check before updating (ShowNews option, 5.0.1);
+# orphan, Flatpak unused and cached packages removed without confirmation
+# (AskCleanup option, 5.0.2).
 # Replaces cachy-update (same tool, installed as "arch-update"), removed after
 # the transaction by packarch-update.install; its configuration file
 # ~/.config/arch-update/arch-update.conf is taken over at the first run. Like cachy-update, the systray applet starts with every
@@ -12,7 +14,7 @@
 # user by packarch-system-settings.
 
 pkgname=packarch-update
-pkgver=5.0.1
+pkgver=5.0.2
 pkgrel=1
 pkgdesc="Update notifier & applier of Packarch, with a systray applet (fork of Cachy-Update / Arch-Update)"
 arch=('x86_64')
