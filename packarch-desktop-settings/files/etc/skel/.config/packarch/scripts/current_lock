@@ -6,4 +6,10 @@
 
 DIR="$HOME/.config/packarch"
 
-pgrep -x hyprlock >/dev/null || hyprlock --config "$DIR"/hyprlock.conf &
+# logind est aussi prévenu (signal « Lock » de la session) : les applications qui l'écoutent, comme
+# JellyPass, se verrouillent en même temps que l'écran. hyprlock est lancé d'abord, et rien n'est fait
+# s'il tourne déjà : pas de boucle si swayidle relance ce script sur ce signal.
+if ! pgrep -x hyprlock >/dev/null; then
+    hyprlock --config "$DIR"/hyprlock.conf &
+    loginctl lock-session >/dev/null 2>&1
+fi
