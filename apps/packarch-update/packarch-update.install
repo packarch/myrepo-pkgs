@@ -1,0 +1,41 @@
+# packarch-update replaces cachy-update. pacman cannot do it by itself on
+# Packarch: "replaces" is ignored because [cachyos], which ships cachy-update,
+# comes before [packarch] in pacman.conf, and a "conflicts" would make pacman
+# ask "Remove cachy-update? [y/N]" (No by default: the whole update would be
+# cancelled). Both are installed side by side (no common file), then a
+# transient root service removes cachy-update once pacman and the running
+# cachy-update (the update in progress is often its own) are done.
+
+_remove_cachy_update() {
+	pacman -Qq cachy-update &> /dev/null || return 0
+	# Only on a running system (not in the chroot of an installation)
+	[ -d /run/systemd/system ] || return 0
+	systemctl is-active --quiet packarch-update-remove-cachy-update.service && return 0
+
+	systemd-run --quiet --no-block --collect \
+		--unit=packarch-update-remove-cachy-update \
+		--description="Remove cachy-update, replaced by packarch-update" \
+		/bin/bash -c '
+			sleep 20
+			# Wait (up to 12 hours) for pacman and for any running cachy-update
+			for _ in $(seq 1 4320); do
+				if [ ! -e /var/lib/pacman/db.lck ] && ! pgrep -f "^(/usr/bin/bash |/bin/bash |bash )?/usr/bin/(arch|cachy)-update( |$)" > /dev/null; then
+					break
+				fi
+				sleep 10
+			done
+			pacman -Qq cachy-update > /dev/null 2>&1 || exit 0
+			[ -e /var/lib/pacman/db.lck ] && exit 1
+			pacman -R --noconfirm cachy-update || exit 1
+			# Its systray applet is replaced by the packarch-update one at the next session
+			pkill -f "^/usr/lib/arch-update/arch-update-tray" || true
+		'
+}
+
+post_install() {
+	_remove_cachy_update
+}
+
+post_upgrade() {
+	_remove_cachy_update
+}

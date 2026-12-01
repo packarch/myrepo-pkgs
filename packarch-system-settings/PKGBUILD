@@ -13,9 +13,9 @@
 #   instance each time (geany -i), useless entries hidden from the
 #   application menus (packarch-hide-desktop-entries; "YAD settings" too in
 #   1.0-13, yad being also on the XFCE desktop for the theme chooser)
-# - cachy-update: its systray applet starts with every session
-#   (/etc/xdg/autostart of cachy-update) and the daily update check
-#   (arch-update.timer) is enabled for every user
+# - packarch-update (cachy-update up to 1.0-26): its systray applet starts
+#   with every session (/etc/xdg/autostart of packarch-update) and the update
+#   check (packarch-update.timer) is enabled for every user
 #   (/usr/lib/systemd/user/timers.target.wants)
 # - Packarch in /etc/os-release and /etc/lsb-release (names, links, logo,
 #   ID=packarch, ID_LIKE="cachyos arch" for the CachyOS logo of fastfetch,
@@ -79,16 +79,19 @@
 #   waits for all the pending data of the file, and Thunar froze up to 14 s
 #   on each change of the file it was copying to a share (less than 1 s now,
 #   at the same speed); lower limits (FUSE) are kept
+# - 1.0-27: packarch-update (fork of cachy-update, which it replaces) instead
+#   of cachy-update: its update check timer (packarch-update.timer, every 10
+#   minutes by default) is enabled for every user instead of arch-update.timer
 
 pkgname=packarch-system-settings
 pkgver=1.0
-pkgrel=26
-pkgdesc="System settings of Packarch (LightDM, X server, menu entries, cachy-update, os-release)"
+pkgrel=27
+pkgdesc="System settings of Packarch (LightDM, X server, menu entries, packarch-update, os-release)"
 arch=('any')
 url="https://github.com/packarch/myrepo-pkgs"
 license=('GPL3')
 depends=(sed numlockx qogir-icon-theme 'packarch-icons>=2.0-8'
-         packarch-backgrounds cachy-update)
+         packarch-backgrounds packarch-update)
 optdepends=(
   'lightdm-gtk-greeter: login screen using these settings'
   'fastfetch: system information with the Packarch logo'

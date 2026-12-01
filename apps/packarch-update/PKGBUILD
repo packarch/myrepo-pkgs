@@ -1,0 +1,66 @@
+# Maintainer: Fabrice Corraire <antidote1911@gmail.com>
+#
+# Update notifier & applier of Packarch: fork of Cachy-Update (CachyOS), itself
+# a fork of Arch-Update (Robin Candau, GPL-3.0-or-later), renamed, with the
+# Packarch icons, a configurable check interval (CheckInterval, --interval,
+# "Fréquence des vérifications" menu of the applet; 10 minutes by default) and
+# yay used before paru.
+# Replaces cachy-update (same tool, installed as "arch-update"), removed after
+# the transaction by packarch-update.install; its configuration file
+# ~/.config/arch-update/arch-update.conf is taken over at the first run. Like cachy-update, the systray applet starts with every
+# session (/etc/xdg/autostart); the update check timer is enabled for every
+# user by packarch-system-settings.
+
+pkgname=packarch-update
+pkgver=5.0.0
+pkgrel=1
+pkgdesc="Update notifier & applier of Packarch, with a systray applet (fork of Cachy-Update / Arch-Update)"
+arch=('x86_64')
+url="https://github.com/packarch/packarch-update"
+license=('GPL-3.0-or-later')
+depends=('bash' 'systemd' 'pacman' 'pacman-contrib' 'archlinux-contrib' 'curl' 'fakeroot'
+         'util-linux' 'htmlq' 'diffutils' 'hicolor-icon-theme' 'glibc' 'libgcc' 'glib2'
+         'xdg-utils')
+makedepends=('cargo' 'scdoc')
+optdepends=('yay: AUR Packages support (used first)'
+            'paru: AUR Packages support'
+            'pikaur: AUR Packages support'
+            'flatpak: Flatpak Packages support'
+            'libnotify: Desktop notifications support on new available updates'
+            'alhp-utils: Check for ALHP build queue or outdated mirrors'
+            'vim: Default diff program for pacdiff'
+            'neovim: Default diff program for pacdiff if EDITOR=nvim'
+            'sudo: Privilege elevation'
+            'sudo-rs: Privilege elevation'
+            'opendoas: Privilege elevation')
+# cachy-update is removed after the transaction by packarch-update.install (see
+# there why "replaces" and "conflicts" cannot be used); "provides" keeps
+# packarch-system-settings up to 1.0-26 (depends on cachy-update) installed
+provides=('cachy-update')
+replaces=('cachy-update')
+install=packarch-update.install
+options=('!lto')
+source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+	cd "$pkgname-$pkgver"
+	export RUSTUP_TOOLCHAIN=stable
+	cargo fetch --locked --manifest-path src/tray/Cargo.toml \
+		--target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+	cd "$pkgname-$pkgver"
+	export RUSTUP_TOOLCHAIN=stable
+	make build
+}
+
+package() {
+	cd "$pkgname-$pkgver"
+	make PREFIX=/usr DESTDIR="$pkgdir" install
+
+	# Systray applet started with every session
+	install -Dm644 res/desktop/packarch-update-tray.desktop \
+		"$pkgdir/etc/xdg/autostart/packarch-update-tray.desktop"
+}
