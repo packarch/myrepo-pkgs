@@ -1,0 +1,7 @@
+post_install() {
+    cat <<'MSG'
+==> CheatMagic : pour lire la mémoire d'un jeu déjà lancé, démarrez « sudo cheatmagic »,
+    ou lancez le jeu depuis CheatMagic (menu Processus > Lancer un exécutable).
+    Notice : https://antidote1911.github.io/cheatmagic/
+MSG
+}

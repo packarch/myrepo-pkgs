@@ -1,0 +1,31 @@
+# Maintainer: Antidote1911
+pkgname=cheatmagic
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Éditeur de mémoire pour les jeux et générateur de trainers autonomes (Qt 6), inspiré de Cheat Engine'
+arch=('x86_64')
+url="https://github.com/Antidote1911/cheatmagic"
+license=('MIT')
+depends=('qt6-base' 'qt6-svg' 'capstone')
+# mingw-w64-gcc : stub des trainers Windows (.exe), pour les jeux lancés avec Wine ou Proton
+makedepends=('cmake' 'mingw-w64-gcc')
+optdepends=('qt6-translations: boutons et dialogues standard en français'
+            'wine: lancer un jeu Windows depuis CheatMagic')
+# Les stubs de trainer sont des modèles statiques déjà réduits : makepkg n'y touche pas
+options=('!strip' '!debug')
+install=cheatmagic.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cmake -B build -S "$pkgname-$pkgver" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCHEATMAGIC_BUILD_TESTS=OFF
+    cmake --build build --parallel
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build --strip
+    [[ -f $pkgdir/usr/lib/cheatmagic/stubs/trainer-stub-windows.exe ]]
+}
