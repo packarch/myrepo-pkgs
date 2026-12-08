@@ -6,7 +6,8 @@
 # "Fréquence des vérifications" menu of the applet; 10 minutes by default) and
 # yay used before paru; no Arch news check before updating (ShowNews option, 5.0.1);
 # orphan, Flatpak unused and cached packages removed without confirmation
-# (AskCleanup option, 5.0.2).
+# (AskCleanup option, 5.0.2); mirrors ranking (--mirrors, "Classer les miroirs"
+# menu of the applet) and updates applied when the check times out (5.0.3).
 # Replaces cachy-update (same tool, installed as "arch-update"), removed after
 # the transaction by packarch-update.install; its configuration file
 # ~/.config/arch-update/arch-update.conf is taken over at the first run. Like cachy-update, the systray applet starts with every
@@ -14,7 +15,7 @@
 # user by packarch-system-settings.
 
 pkgname=packarch-update
-pkgver=5.0.2
+pkgver=5.0.3
 pkgrel=1
 pkgdesc="Update notifier & applier of Packarch, with a systray applet (fork of Cachy-Update / Arch-Update)"
 arch=('x86_64')
@@ -29,6 +30,7 @@ optdepends=('yay: AUR Packages support (used first)'
             'pikaur: AUR Packages support'
             'flatpak: Flatpak Packages support'
             'libnotify: Desktop notifications support on new available updates'
+            'cachyos-rate-mirrors: Rank the mirrors (--mirrors option)'
             'alhp-utils: Check for ALHP build queue or outdated mirrors'
             'vim: Default diff program for pacdiff'
             'neovim: Default diff program for pacdiff if EDITOR=nvim'
