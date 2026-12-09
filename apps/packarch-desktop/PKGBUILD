@@ -109,9 +109,14 @@
 # 1.4.21-1: a serverDecoration window rule applied to a window already
 #          placed keeps its frame in place (the title bar added to DaVinci
 #          Resolve at the top of the screen stayed above the edge)
+# 1.4.22-1: the pointer goes to the surface under it when the scene changes
+#          without mouse motion (window opened, closed or raised, desktop
+#          switch, lock); keyboard LEDs (Num Lock, Caps Lock, Scroll Lock)
+#          updated; cursor surface of a client at the scale of its output;
+#          theme arrow when the client of the cursor is gone
 
 pkgname=packarch-desktop
-pkgver=1.4.21
+pkgver=1.4.22
 pkgrel=1
 pkgdesc="Wayland stacking compositor of the Packarch desktop (packarch)"
 arch=('x86_64')
