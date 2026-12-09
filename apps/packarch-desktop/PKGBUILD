@@ -102,9 +102,16 @@
 #          copies to an NFS share): 1 MiB output buffer per client, pointer
 #          motion held back while a client does not answer the xdg ping;
 #          frozen clients and disconnections in the log
+# 1.4.20-1: the cursor of X11 applications changes inside their window
+#          (DaVinci Resolve: no resize cursor between the panels or on the
+#          clip edges): frame callbacks sent to the cursor surface, which
+#          XWayland waits for before sending another cursor image
+# 1.4.21-1: a serverDecoration window rule applied to a window already
+#          placed keeps its frame in place (the title bar added to DaVinci
+#          Resolve at the top of the screen stayed above the edge)
 
 pkgname=packarch-desktop
-pkgver=1.4.19
+pkgver=1.4.21
 pkgrel=1
 pkgdesc="Wayland stacking compositor of the Packarch desktop (packarch)"
 arch=('x86_64')
