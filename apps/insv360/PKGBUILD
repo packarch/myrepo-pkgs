@@ -1,6 +1,6 @@
 # Maintainer: Antidote1911
 pkgname=insv360
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Assemblage des vidéos .insv de l’Insta360 X5 en vidéo 360° (Qt 6, OpenGL 4.5), avec le son d’origine'
 arch=('x86_64')
