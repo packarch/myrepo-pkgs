@@ -1,0 +1,30 @@
+# Maintainer: Antidote1911
+pkgname=insv360
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Assemblage des vidéos .insv de l’Insta360 X5 en vidéo 360° (Qt 6, OpenGL 4.5), avec le son d’origine'
+arch=('x86_64')
+url="https://github.com/Antidote1911/insta360"
+license=('custom')
+depends=('qt6-base' 'qt6-multimedia' 'ffmpeg')
+makedepends=('cmake' 'qt6-tools' 'pkgconf')
+optdepends=('nvidia-utils: décodage NVDEC/CUDA sans passage par la mémoire système'
+            'qt6-wayland: fenêtre native sous Wayland')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    # MNN 3.6.2 (third_party/MNN, Apache 2.0) est compilé et lié statiquement
+    cmake -B build -S "insta360-$pkgver" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build --parallel
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build --strip
+    cd "insta360-$pkgver"
+    install -Dm644 packaging/linux/insv360.desktop "$pkgdir/usr/share/applications/insv360.desktop"
+    install -Dm644 packaging/linux/insv360.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/insv360.svg"
+    install -Dm644 third_party/MNN/LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/MNN-LICENSE.txt"
+}
