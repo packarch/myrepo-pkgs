@@ -5,7 +5,7 @@ pkgrel=1
 pkgdesc='Assemblage des vidéos .insv de l’Insta360 X5 en vidéo 360° (Qt 6, OpenGL 4.5), avec le son d’origine'
 arch=('x86_64')
 url="https://github.com/Antidote1911/insta360"
-license=('custom')
+license=('MIT' 'Apache-2.0')
 depends=('qt6-base' 'qt6-multimedia' 'ffmpeg')
 makedepends=('cmake' 'qt6-tools' 'pkgconf')
 optdepends=('nvidia-utils: décodage NVDEC/CUDA sans passage par la mémoire système'
@@ -26,5 +26,6 @@ package() {
     cd "insta360-$pkgver"
     install -Dm644 packaging/linux/insv360.desktop "$pkgdir/usr/share/applications/insv360.desktop"
     install -Dm644 packaging/linux/insv360.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/insv360.svg"
+    [[ -f LICENSE ]] && install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -Dm644 third_party/MNN/LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/MNN-LICENSE.txt"
 }
