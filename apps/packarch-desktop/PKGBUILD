@@ -114,9 +114,12 @@
 #          switch, lock); keyboard LEDs (Num Lock, Caps Lock, Scroll Lock)
 #          updated; cursor surface of a client at the scale of its output;
 #          theme arrow when the client of the cursor is gone
+# 1.4.23-1: a window dragged out by a drag and drop follows the pointer
+#           (xdg-toplevel-drag: detached panels of Qt Advanced Docking System
+#           applications such as Imagine, browser tabs); it appeared anywhere
 
 pkgname=packarch-desktop
-pkgver=1.4.22
+pkgver=1.4.23
 pkgrel=1
 pkgdesc="Wayland stacking compositor of the Packarch desktop (packarch)"
 arch=('x86_64')
