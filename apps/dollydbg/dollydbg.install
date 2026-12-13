@@ -1,0 +1,6 @@
+post_install() {
+    cat <<'MSG'
+==> DollyDbg : pour s'attacher à un programme déjà lancé, il faut
+    « sudo sysctl kernel.yama.ptrace_scope=0 » (ou lancer le programme depuis DollyDbg).
+MSG
+}

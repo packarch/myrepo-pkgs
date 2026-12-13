@@ -1,0 +1,34 @@
+# Maintainer: Antidote1911
+pkgname=dollydbg
+pkgver=0.5.6
+pkgrel=1
+pkgdesc='Débogueur et éditeur de mémoire x86/x64 pour Linux et les jeux Windows (Wine), Qt 6, assistant et scripts Lua'
+arch=('x86_64')
+url="https://github.com/Antidote1911/dollydbg"
+license=('GPL-3.0-or-later')
+depends=('qt6-base' 'qt6-svg' 'capstone' 'lua' 'elfutils')
+# git : Qt Advanced Docking System (FetchContent) ; mingw-w64-gcc : stub des trainers Windows (.exe)
+makedepends=('cmake' 'ninja' 'git' 'mingw-w64-gcc')
+optdepends=('qt6-translations: boutons et dialogues standard en français'
+            'gdb: résumé des fichiers core (assistant)'
+            'upx: greffon UPX Unpack'
+            'wine: déboguer un jeu Windows')
+# Les stubs de trainer sont des modèles statiques déjà réduits : makepkg n'y touche pas
+options=('!strip' '!debug')
+install=dollydbg.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cmake -B build -S "$pkgname-$pkgver" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DDOLLYDBG_BUILD_TESTS=OFF \
+        -DDOLLYDBG_BUILD_EXAMPLE_PLUGINS=OFF
+    cmake --build build
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build --strip
+    [[ -f $pkgdir/usr/lib/dollydbg/stubs/trainer-stub-windows.exe ]]
+}
