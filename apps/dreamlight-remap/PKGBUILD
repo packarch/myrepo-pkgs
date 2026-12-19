@@ -1,0 +1,40 @@
+# Maintainer: Antidote1911
+pkgname=dreamlight-remap
+pkgver=3.1.0
+pkgrel=1
+pkgdesc='Personnalisation du clavier et de la souris pour Disney Dreamlight Valley sur Steam sous Linux'
+arch=('x86_64')
+url="https://github.com/Antidote1911/dreamlight_remap"
+license=('MIT OR GPL-3.0-only' 'LicenseRef-wlr-protocols')
+depends=('cairo' 'glibc' 'libgcc' 'libstdc++' 'libxcb' 'wayland' 'ttf-liberation')
+makedepends=('cmake' 'ninja' 'pkgconf')
+checkdepends=('xorg-server-xvfb' 'xorg-xauth' 'xdotool')
+optdepends=('xorg-xwayland: fenêtre de réglage dans une session Wayland'
+            'steam: lancement de Disney Dreamlight Valley')
+install=dreamlight-remap.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('3f925f04629a6fae0fa92f9d46a922c825f1813b2c66af585547eb1fe6c89111')
+
+build() {
+    cmake -B build -S "dreamlight_remap-$pkgver" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build
+}
+
+check() {
+    ctest --test-dir build --output-on-failure
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+    cd "dreamlight_remap-$pkgver"
+    install -Dm644 -t "$pkgdir/usr/lib/udev/rules.d" data/70-dreamlight-remap.rules
+    install -Dm644 -t "$pkgdir/usr/lib/modules-load.d" data/dreamlight-remap.conf
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/LICENSES" LICENSES/*.txt
+    install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md README.fr.md
+    install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname/docs" docs/*.png
+    ln -s "../../licenses/$pkgname/LICENSE" "$pkgdir/usr/share/doc/$pkgname/LICENSE"
+    ln -s "../../licenses/$pkgname/LICENSES" "$pkgdir/usr/share/doc/$pkgname/LICENSES"
+}

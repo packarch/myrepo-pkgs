@@ -1,0 +1,9 @@
+post_install() {
+    printf '%s\n' \
+        'Dreamlight Remap nécessite l’accès aux périphériques de saisie.' \
+        'Le groupe input permet de lire toutes les frappes de la session.' \
+        'Pour accorder cet accès à ton compte, lance la commande suivante puis redémarre.' \
+        '  sudo usermod -aG input "$USER"' \
+        'Dans Steam, utilise cette option de lancement pour Disney Dreamlight Valley.' \
+        '  dreamlight-remap run %command%'
+}
