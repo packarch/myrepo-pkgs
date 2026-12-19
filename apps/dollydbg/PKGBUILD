@@ -1,12 +1,13 @@
 # Maintainer: Antidote1911
 pkgname=dollydbg
-pkgver=0.5.10
+pkgver=0.5.17
 pkgrel=1
 pkgdesc='Débogueur et éditeur de mémoire x86/x64 pour Linux et les jeux Windows (Wine), Qt 6, assistant et scripts Lua'
 arch=('x86_64')
 url="https://github.com/Antidote1911/dollydbg"
 license=('GPL-3.0-or-later')
-depends=('qt6-base' 'qt6-svg' 'capstone' 'lua' 'elfutils')
+depends=('qt6-base' 'qt6-svg' 'capstone' 'lua' 'elfutils' 'z3')
+# z3 : solveur de lab.solve()
 # git : Qt Advanced Docking System (FetchContent) ; mingw-w64-gcc : stub des trainers Windows (.exe)
 makedepends=('cmake' 'ninja' 'git' 'mingw-w64-gcc')
 optdepends=('qt6-translations: boutons et dialogues standard en français'

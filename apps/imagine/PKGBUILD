@@ -1,0 +1,51 @@
+# Maintainer: Antidote1911
+# Qt Advanced Docking System (corrigé dans prepare()), WAMR et PDFium (bibliothèque toute faite, empreinte fixée) sont
+# téléchargés comme sources : la construction n'accède pas au réseau.
+pkgname=imagine
+pkgver=0.22.0
+pkgrel=1
+pkgdesc="Éditeur d'images à calques organisé comme Photoshop, C++ 20 et Qt 6"
+arch=('x86_64')
+url="https://github.com/Antidote1911/imagine"
+license=('MIT OR Apache-2.0' 'LGPL-2.1-only')
+depends=('qt6-base' 'qt6-svg' 'harfbuzz' 'zlib' 'lcms2' 'hicolor-icon-theme' 'shared-mime-info' 'desktop-file-utils')
+makedepends=('git' 'cmake' 'ninja' 'qt6-tools')
+optdepends=('qt6-translations: boutons et dialogues standard en français')
+_pdfium="https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F8206"
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        "qtads::git+https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System.git#tag=v5.1.1"
+        "wamr::git+https://github.com/bytecodealliance/wasm-micro-runtime.git#tag=WAMR-2.4.6"
+        "pdfium-8206-x64.tgz::$_pdfium/pdfium-linux-x64.tgz")
+sha256sums=('SKIP'
+            'SKIP'
+            'SKIP'
+            'd9a0530e58ba813240eb699ad47c1c699e4dd6f967941b4a76ca1e9e61f38d89')
+noextract=("pdfium-8206-x64.tgz")
+
+prepare() {
+    mkdir -p pdfium
+    bsdtar -xf pdfium-8206-x64.tgz -C pdfium
+    cd qtads
+    cmake -P "$srcdir/$pkgname-$pkgver/cmake/patch-qtads.cmake"
+}
+
+build() {
+    cmake -S "$pkgname-$pkgver" -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DFETCHCONTENT_SOURCE_DIR_QTADS="$srcdir/qtads" \
+        -DFETCHCONTENT_SOURCE_DIR_WAMR="$srcdir/wamr" \
+        -DFETCHCONTENT_SOURCE_DIR_PDFIUM="$srcdir/pdfium" \
+        -DFETCHCONTENT_FULLY_DISCONNECTED=ON
+    cmake --build build
+}
+
+# Tests du moteur seulement : sans police dans le chroot, les tests de l'interface (ui) mesurent mal les widgets
+check() {
+    ctest --test-dir build --output-on-failure -R '^core$'
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+    install -Dm644 "$srcdir/qtads/gnu-lgpl-v2.1.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-qtads.md"
+}
