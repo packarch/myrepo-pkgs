@@ -1,6 +1,6 @@
 # Maintainer: Antidote1911
 pkgname=dreamlight-remap
-pkgver=3.1.0
+pkgver=3.1.1
 pkgrel=1
 pkgdesc='Personnalisation du clavier et de la souris pour Disney Dreamlight Valley sur Steam sous Linux'
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('xorg-xwayland: fenêtre de réglage dans une session Wayland'
             'steam: lancement de Disney Dreamlight Valley')
 install=dreamlight-remap.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3f925f04629a6fae0fa92f9d46a922c825f1813b2c66af585547eb1fe6c89111')
+sha256sums=('e90e798f4b29421c4309cb0e70d10a0f96429090db1ed47588482a4c177c23ad')
 
 build() {
     cmake -B build -S "dreamlight_remap-$pkgver" -G Ninja \
