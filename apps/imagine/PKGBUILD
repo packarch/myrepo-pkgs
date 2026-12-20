@@ -2,21 +2,22 @@
 # Qt Advanced Docking System (corrigé dans prepare()), WAMR et PDFium (bibliothèque toute faite, empreinte fixée) sont
 # téléchargés comme sources : la construction n'accède pas au réseau.
 pkgname=imagine
-pkgver=0.24.0
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="Éditeur d'images à calques organisé comme Photoshop, C++ 20 et Qt 6"
 arch=('x86_64')
 url="https://github.com/Antidote1911/imagine"
 license=('MIT OR Apache-2.0' 'LGPL-2.1-only')
-depends=('qt6-base' 'qt6-svg' 'harfbuzz' 'zlib' 'lcms2' 'libraw' 'libheif' 'hicolor-icon-theme' 'shared-mime-info' 'desktop-file-utils')
+depends=('qt6-base' 'qt6-svg' 'harfbuzz' 'zlib' 'lcms2' 'libraw' 'libheif' 'libunwind' 'hicolor-icon-theme' 'shared-mime-info' 'desktop-file-utils')
 makedepends=('git' 'cmake' 'ninja' 'qt6-tools')
+options=('debug' 'strip')
 optdepends=('qt6-translations: boutons et dialogues standard en français')
 _pdfium="https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F8206"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "qtads::git+https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System.git#tag=v5.1.1"
         "wamr::git+https://github.com/bytecodealliance/wasm-micro-runtime.git#tag=WAMR-2.4.6"
         "pdfium-8206-x64.tgz::$_pdfium/pdfium-linux-x64.tgz")
-sha256sums=('SKIP'
+sha256sums=('fbcfea41a4f496f3f0ce1ff6904c8f58fad88bb003635ef7a6d975a8875f8f01'
             'SKIP'
             'SKIP'
             'd9a0530e58ba813240eb699ad47c1c699e4dd6f967941b4a76ca1e9e61f38d89')
@@ -32,6 +33,8 @@ prepare() {
 build() {
     cmake -S "$pkgname-$pkgver" -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
+        -DIMAGINE_REVISION=39d8ca1c1005ad9d0ea753556f070b1b63f63486 \
+        -DCMAKE_CXX_FLAGS_RELEASE="-O3 -DNDEBUG -g1" \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DFETCHCONTENT_SOURCE_DIR_QTADS="$srcdir/qtads" \
         -DFETCHCONTENT_SOURCE_DIR_WAMR="$srcdir/wamr" \
