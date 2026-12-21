@@ -4,7 +4,7 @@
 #   - aur/*/: copies of the AUR packages (PKGBUILD and its files), taken from
 #     the AUR as is (their pkgver/pkgrel are kept)
 #   - apps/*/ (--apps): our applications. pkgver is set to the latest vX.Y.Z
-#     tag of the GitHub repository of url= (pkgrel back to 1 when it
+#     or X.Y.Z tag matching the source URL (pkgrel back to 1 when it
 #     changes); the packages without tags (pkgver() function) get the
 #     version of their last commit
 #
@@ -31,7 +31,7 @@ update_aur() {
 }
 
 update_app() {
-    local p="$1" pkgbuild="apps/$1/PKGBUILD" url old new
+    local p="$1" pkgbuild="apps/$1/PKGBUILD" url old new prefix=v
     echo "==> apps/${p}"
     [[ -f ${pkgbuild} ]] || { echo "Paquet inconnu : ${p}" >&2; return 1; }
     old="$(sed -n 's/^pkgver=//p' "${pkgbuild}")"
@@ -43,9 +43,13 @@ update_app() {
         new="$(sed -n 's/^pkgver=//p' "${pkgbuild}")"
     else
         url="$(sed -n "s/^url=[\"']\?\([^\"']*\)[\"']\?$/\1/p" "${pkgbuild}")"
+        # Dreamlight Remap switched from vX.Y.Z to X.Y.Z in 3.2.0.
+        if grep -Fq -e '/tags/$pkgver.tar.gz' -e '/tags/${pkgver}.tar.gz' "${pkgbuild}"; then
+            prefix=
+        fi
         new="$(git ls-remote --tags --refs "${url}.git" |
-            sed -n 's|.*refs/tags/v\([0-9][0-9.]*\)$|\1|p' | sort -V | tail -1)"
-        [[ -n ${new} ]] || { echo "  aucun tag vX.Y.Z sur ${url}" >&2; return 1; }
+            sed -nE "s|.*refs/tags/${prefix}([0-9][0-9.]*)$|\1|p" | sort -V | tail -1)"
+        [[ -n ${new} ]] || { echo "  aucun tag ${prefix}X.Y.Z sur ${url}" >&2; return 1; }
         sed -i "s/^pkgver=.*/pkgver=${new}/" "${pkgbuild}"
     fi
     if [[ ${new} != "${old}" ]]; then
