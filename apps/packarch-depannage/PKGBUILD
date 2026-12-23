@@ -57,10 +57,13 @@
 # sudo rule (pacman) written by the command; hence sudo (visudo).
 # 0.4.11: packarch-admin: tray icon also when started before the bar (waits
 # for the tray of the bar on D-Bus; Qt DBus, in qt6-base).
+# 0.4.12: on a computer where Tailscale is already used (tailscaled service of
+# the system active: the helper's own computer), the session no longer refuses
+# to start: it runs beside it (own socket, userspace networking), untouched.
 
 pkgbase=packarch-depannage
 pkgname=('packarch-depannage' 'packarch-admin')
-pkgver=0.4.11
+pkgver=0.4.12
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/packarch/packarch-depannage"
