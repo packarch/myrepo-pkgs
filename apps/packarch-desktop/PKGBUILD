@@ -117,9 +117,13 @@
 # 1.4.23-1: a window dragged out by a drag and drop follows the pointer
 #           (xdg-toplevel-drag: detached panels of Qt Advanced Docking System
 #           applications such as Imagine, browser tabs); it appeared anywhere
+# 1.4.24-1: shaped X11 windows (SHAPE extension) no longer black outside
+#           their shape (dialogs of Imagine from its AppImage); frames drawn
+#           just before the vblank, applications one frame closer to the
+#           pointer (<core><lowLatency>no</lowLatency></core> to go back)
 
 pkgname=packarch-desktop
-pkgver=1.4.23
+pkgver=1.4.24
 pkgrel=1
 pkgdesc="Wayland stacking compositor of the Packarch desktop (packarch)"
 arch=('x86_64')
