@@ -1,0 +1,66 @@
+# Maintainer: Antidote1911
+pkgname=rustine
+pkgver=0.4.0
+pkgrel=1
+pkgdesc="Studio de création de patchs autonomes pour Linux et Windows"
+arch=('x86_64')
+url="https://github.com/Antidote1911/rustine"
+license=('GPL-3.0-only')
+# winit et glutin chargent les bibliothèques graphiques à l’exécution.
+depends=('glibc' 'libgcc' 'libglvnd' 'libx11' 'libxcursor' 'libxi' 'libxrender'
+         'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'hicolor-icon-theme'
+         'xdg-utils' 'xdg-desktop-portal')
+optdepends=('zenity: sélection de fichiers sans portail de bureau'
+            'libpulse: lecture de la musique avec pacat'
+            'pipewire-audio: lecture de la musique avec pw-cat'
+            'alsa-utils: lecture de la musique avec aplay'
+            'upx: compression des patchs')
+makedepends=('rustup' 'mingw-w64-gcc')
+checkdepends=('ttf-dejavu' 'desktop-file-utils')
+options=('!debug' '!lto')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('2401742addd543e4349cc4e7b099cc70ea4aa48552777a50e706dfe9ff9c9729')
+
+_rust_env() {
+    # La cible Windows n’est pas fournie par le paquet rust d’Arch.
+    export RUSTUP_HOME="$srcdir/.rustup" RUSTUP_TOOLCHAIN=1.99.1
+    export CARGO_TARGET_DIR="$srcdir/$pkgname-$pkgver/target"
+    # Les options par cible de build.sh priment pour les modèles statiques.
+    unset RUSTFLAGS
+    export CARGO_BUILD_RUSTFLAGS="--remap-path-prefix=$srcdir=."
+}
+
+prepare() {
+    cd "$pkgname-$pkgver"
+    _rust_env
+    rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update \
+        --target x86_64-pc-windows-gnu
+    cargo fetch --locked --target x86_64-unknown-linux-gnu --target x86_64-pc-windows-gnu
+}
+
+build() {
+    cd "$pkgname-$pkgver"
+    _rust_env
+    CARGO_NET_OFFLINE=true ./build.sh
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    _rust_env
+    desktop-file-validate packaging/rustine.desktop
+    [[ $(target/release/rustine --version) == "rustine $pkgver" ]]
+    cargo test --workspace --release --frozen
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    install -Dm755 target/release/rustine "$pkgdir/usr/bin/rustine"
+    install -Dm644 packaging/rustine.desktop "$pkgdir/usr/share/applications/rustine.desktop"
+    install -Dm644 crates/rustine/resources/icon.png \
+        "$pkgdir/usr/share/icons/hicolor/256x256/apps/rustine.png"
+    install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md README.fr.md THIRD-PARTY.md
+    install -Dm644 docs/manual.html "$pkgdir/usr/share/doc/$pkgname/docs/manual.html"
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/licenses" licenses/*.txt
+    ln -s "../../licenses/$pkgname/licenses" "$pkgdir/usr/share/doc/$pkgname/licenses"
+}
