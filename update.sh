@@ -6,7 +6,8 @@
 #   - apps/*/ (--apps): our applications. pkgver is set to the latest vX.Y.Z
 #     or X.Y.Z tag matching the source URL (pkgrel back to 1 when it
 #     changes); the packages without tags (pkgver() function) get the
-#     version of their last commit
+#     version of their last commit. Untagged snapshots pinned by _commit
+#     are updated manually.
 #
 # Usage: ./update.sh [PACKAGE...]          (default: all of aur/)
 #        ./update.sh --apps [PACKAGE...]   (default: all of apps/)
@@ -35,7 +36,10 @@ update_app() {
     echo "==> apps/${p}"
     [[ -f ${pkgbuild} ]] || { echo "Paquet inconnu : ${p}" >&2; return 1; }
     old="$(sed -n 's/^pkgver=//p' "${pkgbuild}")"
-    if grep -q '^pkgver()' "${pkgbuild}"; then
+    if grep -Eq '^_commit=[0-9a-f]{40}$' "${pkgbuild}"; then
+        echo "  ${old} (commit fixé dans le PKGBUILD)"
+        return 0
+    elif grep -q '^pkgver()' "${pkgbuild}"; then
         # VCS package: makepkg fetches the sources and writes pkgver itself
         (cd "apps/${p}" && makepkg --config "${conf}" --nodeps --nobuild \
             --noprepare --skipinteg >/dev/null 2>&1) ||

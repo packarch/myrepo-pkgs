@@ -1,0 +1,45 @@
+# Maintainer: Antidote1911
+pkgname=gopaldenice
+pkgver=0.1.0
+pkgrel=1
+_commit=2e201d8eb729286b0b07734182d35ae6a93b0a73
+pkgdesc="Gopal de Nice – Panique à Marseille, jeu d’action et de plateformes"
+arch=('x86_64')
+url="https://github.com/Antidote1911/gopaldenice"
+# Le dépôt ne précise pas la licence du jeu. La police intégrée est Liberation Sans Bold.
+license=('LicenseRef-Unknown' 'OFL-1.1')
+depends=('glibc' 'libgcc' 'alsa-lib' 'systemd-libs' 'libglvnd' 'libx11'
+         'libxi' 'libxkbcommon' 'wayland')
+optdepends=('libdecor: décorations de fenêtre sous Wayland')
+makedepends=('cargo' 'pkgconf' 'ttf-liberation')
+checkdepends=('desktop-file-utils')
+options=('!debug' '!lto')
+source=("$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
+        'gopaldenice.desktop')
+sha256sums=('97916ea5c2feef529947246a9afa5e128a062e59ddb44ad3d7b1f4cdf7c77e8e'
+            '8b7189ac58f7f347fc202413f805d7b76c5c0a2b3708d4d2ec27fdaa07ba6041')
+
+prepare() {
+    cd "$pkgname-$_commit"
+    RUSTUP_TOOLCHAIN=stable cargo fetch --locked --target x86_64-unknown-linux-gnu
+}
+
+build() {
+    cd "$pkgname-$_commit"
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+    export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=."
+    cargo build --release --frozen
+}
+
+check() {
+    desktop-file-validate gopaldenice.desktop
+    test -x "$pkgname-$_commit/target/release/gopal-de-nice"
+}
+
+package() {
+    install -Dm755 "$pkgname-$_commit/target/release/gopal-de-nice" "$pkgdir/usr/bin/gopaldenice"
+    ln -s gopaldenice "$pkgdir/usr/bin/gopal-de-nice"
+    install -Dm644 gopaldenice.desktop "$pkgdir/usr/share/applications/gopaldenice.desktop"
+    install -Dm644 /usr/share/licenses/ttf-liberation/LICENSE \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE-Liberation"
+}

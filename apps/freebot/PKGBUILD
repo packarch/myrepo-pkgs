@@ -1,0 +1,52 @@
+# Maintainer: Antidote1911
+pkgname=freebot
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Renommage de films et séries avec TheMovieDB, TheTVDB et TVmaze"
+arch=('x86_64')
+url="https://github.com/Antidote1911/freebot"
+license=('GPL-3.0-or-later')
+depends=('glibc' 'libgcc' 'libglvnd' 'libx11' 'libxcursor' 'libxi' 'libxrender'
+         'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'hicolor-icon-theme'
+         'desktop-file-utils' 'xdg-desktop-portal')
+optdepends=('ffmpeg: propriétés techniques des vidéos avec ffprobe'
+            'unrar: extraction des archives RAR'
+            '7zip: extraction des archives 7z et RAR'
+            'libarchive: extraction des archives ZIP et TAR avec bsdtar'
+            'xdg-utils: ouverture des fichiers et dossiers')
+makedepends=('cargo' 'pkgconf')
+checkdepends=('libarchive')
+options=('!debug' '!lto')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('70973887e5a44a2f66de6fad0c6cd68d8669b9593d26cf2e5e47640234194474')
+
+prepare() {
+    cd "$pkgname-$pkgver"
+    RUSTUP_TOOLCHAIN=stable cargo fetch --locked --target x86_64-unknown-linux-gnu
+}
+
+build() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+    export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=."
+    cargo build --release --frozen -p freebot-gui -p freebot-cli
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+    export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=."
+    desktop-file-validate data/freebot.desktop
+    cargo test --workspace --release --frozen
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    install -Dm755 -t "$pkgdir/usr/bin" target/release/freebot{,-cli}
+    install -Dm644 data/freebot.desktop "$pkgdir/usr/share/applications/freebot.desktop"
+    install -Dm644 data/freebot.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/freebot.svg"
+    install -Dm644 data/freebot.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/freebot.png"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm644 docs/format.md "$pkgdir/usr/share/doc/$pkgname/docs/format.md"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

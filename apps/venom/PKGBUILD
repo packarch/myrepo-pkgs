@@ -1,0 +1,50 @@
+# Maintainer: Antidote1911
+pkgname=venom
+pkgver=0.1.0
+pkgrel=1
+_commit=164596bb58d51787c6df940fdb6c60edeeb01d69
+pkgdesc="Création et montage de conteneurs chiffrés avec Qt 6 et FUSE"
+arch=('x86_64')
+url="https://github.com/Antidote1911/venom"
+license=('MIT')
+depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'fuse3')
+makedepends=('cargo' 'cmake' 'ninja')
+checkdepends=('desktop-file-utils')
+options=('!debug' '!lto')
+# Le fichier Cargo.toml indique la licence MIT et l’auteur, sans fichier LICENSE.
+source=("$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
+        'venom.desktop' 'LICENSE')
+sha256sums=('f10a5a364c3dec4b7b27a0c2796db53f4110e47df0e5059f551373278ec3d6e3'
+            'e3bac528fe5afb49c71101f93e294f9be2a3079144c99db23072bc099bef3bf8'
+            '10d4a1f7d859e366d4165ef326ae8adf98b9449f8c05efd509e8d9a097977a35')
+
+prepare() {
+    cd "$pkgname-$_commit"
+    RUSTUP_TOOLCHAIN=stable cargo fetch --locked --target x86_64-unknown-linux-gnu
+}
+
+build() {
+    cd "$pkgname-$_commit"
+    # La cible CMake construit aussi la bibliothèque Rust.
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR="$PWD/target" CARGO_NET_OFFLINE=true
+    export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=."
+    cmake -S venom -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+    cmake --build build
+}
+
+check() {
+    desktop-file-validate venom.desktop
+    cd "$pkgname-$_commit"
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR="$PWD/target"
+    export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=."
+    cargo test --workspace --release --frozen
+}
+
+package() {
+    install -Dm755 "$pkgname-$_commit/build/venom-qt" "$pkgdir/usr/bin/venom"
+    ln -s venom "$pkgdir/usr/bin/venom-qt"
+    install -Dm644 venom.desktop "$pkgdir/usr/share/applications/venom.desktop"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    cd "$pkgname-$_commit"
+    install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md FORMAT.md SECURITY.md
+}

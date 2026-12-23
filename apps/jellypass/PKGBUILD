@@ -1,15 +1,16 @@
 # Maintainer: Antidote1911
 pkgname=jellypass
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Gestionnaire de mots de passe chiffré (Qt 6 / Botan) avec gestion des comptes Jellyfin'
 arch=('x86_64')
 url="https://github.com/Antidote1911/jellypass"
-license=('GPL-3.0-or-later')
-depends=('qt6-base' 'qt6-svg' 'botan')
-makedepends=('cmake')
+license=('GPL-3.0-or-later' 'MIT' 'ISC' 'CC-BY-SA-4.0')
+depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'qt6-svg' 'botan'
+         'hicolor-icon-theme' 'shared-mime-info' 'desktop-file-utils')
+makedepends=('cmake' 'pkgconf')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('2d88006f1b0575159d99aa5a53d3a0de9271306bae5710fef7b6e72e1d1e5bf5')
 
 build() {
     cmake -B build -S "$pkgname-$pkgver" \
@@ -18,6 +19,15 @@ build() {
     cmake --build build --parallel
 }
 
+check() {
+    ctest --test-dir build --output-on-failure
+    desktop-file-validate "$pkgname-$pkgver/data/jellypass.desktop"
+}
+
 package() {
     DESTDIR="$pkgdir" cmake --install build
+    cd "$pkgname-$pkgver"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE src/icons/groups/LICENSE-*
+    sed '/^$/q' src/generator/zxcvbn/zxcvbn.c > "$pkgdir/usr/share/licenses/$pkgname/LICENSE-zxcvbn"
 }

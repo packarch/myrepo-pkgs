@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Venom
+GenericName=Encrypted volume manager
+GenericName[fr]=Gestionnaire de volumes chiffrés
+Comment=Create and mount encrypted containers
+Comment[fr]=Créer et monter des conteneurs chiffrés
+Exec=venom
+Icon=drive-harddisk-encrypted
+Terminal=false
+Categories=Qt;System;Security;
+Keywords=encryption;volume;FUSE;chiffrement;coffre;

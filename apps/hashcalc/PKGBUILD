@@ -1,0 +1,60 @@
+# Maintainer: Antidote1911
+pkgname=hashcalc
+pkgver=0.4.1
+pkgrel=1
+pkgdesc="Calcul et vérification des empreintes de fichiers, en mode graphique ou en ligne de commande"
+arch=('x86_64')
+url="https://github.com/Antidote1911/hashcalc"
+license=('AGPL-3.0-only')
+depends=('glibc' 'libgcc' 'libglvnd' 'libx11' 'libxcursor' 'libxi' 'libxrender'
+         'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'vulkan-icd-loader'
+         'xdg-desktop-portal' 'hicolor-icon-theme')
+makedepends=('cargo' 'pkgconf')
+checkdepends=('desktop-file-utils')
+options=('!debug' '!lto')
+# Le tag v0.4.1 ne contient pas le verrou des dépendances Rust.
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        'Cargo.lock' 'hashcalc.svg')
+sha256sums=('58c3e0765ba72d7035f6e77c502c175d44bc2627a6051f67633813857ea04957'
+            '0a99c8c67db36fb67401515918f086cee7066b16008657d077bda49c3c0636db'
+            '95ca13fda4241aaf8377effc65c55ce699845ff309b51864b772c12cc1287aa6')
+
+prepare() {
+    cd "$pkgname-$pkgver"
+    cp "$srcdir/Cargo.lock" .
+    RUSTUP_TOOLCHAIN=stable cargo fetch --locked --target x86_64-unknown-linux-gnu
+}
+
+build() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+    export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=."
+    cargo build --release --frozen --bin hashcalc
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+    export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=."
+    desktop-file-validate packaging/hashcalc.desktop
+    cargo test --workspace --release --frozen
+    target/release/hashcalc --version
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    install -Dm755 target/release/hashcalc "$pkgdir/usr/bin/hashcalc"
+    install -Dm644 packaging/hashcalc.desktop "$pkgdir/usr/share/applications/hashcalc.desktop"
+    install -Dm644 "$srcdir/hashcalc.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/hashcalc.svg"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    local shell
+    for shell in bash zsh fish; do
+        target/release/hashcalc completions "$shell" > "$shell.completion"
+    done
+    install -Dm644 bash.completion "$pkgdir/usr/share/bash-completion/completions/hashcalc"
+    install -Dm644 zsh.completion "$pkgdir/usr/share/zsh/site-functions/_hashcalc"
+    install -Dm644 fish.completion "$pkgdir/usr/share/fish/vendor_completions.d/hashcalc.fish"
+    install -d "$pkgdir/usr/share/man/man1"
+    target/release/hashcalc manpages "$pkgdir/usr/share/man/man1"
+}
