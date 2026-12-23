@@ -1,17 +1,17 @@
 # Maintainer: Fabrice Corraire <antidote1911@gmail.com>
 #
-# Paf le Bengal: two gory (optional) arcade games starring Baby Kart, a big grey
-# tabby cat, and the Gremlin du Bengal (Rust, macroquad):
+# Paf le Bengal: two arcade games with optional gore starring the droid
+# R2D4-ELIMINATOR and the Gremlin du Bengal (Rust, macroquad):
 #   packarch-paf-le-bengal           Baseball: bat launch for distance (mines, gore)
 #   packarch-paf-le-bengal-altitude  Altitude: tail spin launch, bounce up to space
 
 pkgname=packarch-paf-le-bengal
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
-pkgdesc="Paf le Bengal: two arcade games, Baby Kart launches the Gremlin du Bengal (Baseball and Altitude)"
+pkgdesc="Paf le Bengal: R2D4-ELIMINATOR launches the Gremlin du Bengal in two arcade games (Baseball and Altitude)"
 arch=('x86_64')
 url="https://github.com/packarch/packarch-paf-le-bengal"
-license=('GPL-3.0-or-later')
+license=('GPL-3.0-or-later' 'OFL-1.1')
 # Libraries loaded at run time (dlopen) by miniquad
 depends=('gcc-libs' 'glibc' 'libglvnd' 'libx11' 'libxi' 'libxkbcommon' 'wayland'
          'hicolor-icon-theme')
@@ -56,4 +56,5 @@ package() {
 			"$pkgdir"/usr/share/applications/org.packarch.$app.desktop
 	done
 	install -Dm644 README.md "$pkgdir"/usr/share/doc/$pkgname/README.md
+	install -Dm644 assets/OFL.txt "$pkgdir"/usr/share/licenses/$pkgname/OFL.txt
 }
