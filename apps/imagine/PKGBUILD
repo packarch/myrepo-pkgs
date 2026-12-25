@@ -2,7 +2,7 @@
 # Qt Advanced Docking System (corrigé dans prepare()), WAMR et PDFium (bibliothèque toute faite, empreinte fixée) sont
 # téléchargés comme sources : la construction n'accède pas au réseau.
 pkgname=imagine
-pkgver=0.43.0
+pkgver=0.44.0
 pkgrel=1
 pkgdesc="Éditeur d'images à calques organisé comme Photoshop, C++ 20 et Qt 6"
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "qtads::git+https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System.git#tag=v5.1.1"
         "wamr::git+https://github.com/bytecodealliance/wasm-micro-runtime.git#tag=WAMR-2.4.6"
         "pdfium-8206-x64.tgz::$_pdfium/pdfium-linux-x64.tgz")
-sha256sums=('bffaca99687229c3edaa4a4b28ea64b6e8df76109bda350a003e99401048bc0d'
+sha256sums=('4c34f45030d38612212b984df5018eb7b9c39849c1efb9ec78920847c0fe9b4c'
             'SKIP'
             'SKIP'
             'd9a0530e58ba813240eb699ad47c1c699e4dd6f967941b4a76ca1e9e61f38d89')
@@ -33,7 +33,7 @@ prepare() {
 build() {
     cmake -S "$pkgname-$pkgver" -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
-        -DIMAGINE_REVISION=292c7906cb770b8a830f09b10849ecd5a38950dc \
+        -DIMAGINE_REVISION=3e39445fe0e48f8e4277b6bf54e2b31c6af597fe \
         -DCMAKE_CXX_FLAGS_RELEASE="-O3 -DNDEBUG -g1" \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DFETCHCONTENT_SOURCE_DIR_QTADS="$srcdir/qtads" \
