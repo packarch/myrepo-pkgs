@@ -1,6 +1,6 @@
 # Maintainer: Antidote1911
 pkgname=rustine
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Studio de création de patchs autonomes pour Linux et Windows"
 arch=('x86_64')
@@ -18,10 +18,8 @@ optdepends=('zenity: sélection de fichiers sans portail de bureau'
 makedepends=('rustup' 'mingw-w64-gcc')
 checkdepends=('ttf-dejavu' 'desktop-file-utils')
 options=('!debug' '!lto')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
-        'test-comparaison.patch')
-sha256sums=('1c7e4b139affd83d66a1d54220d31a77986ec22a684c135ce7b6b42b39644813'
-            '7b6dfb86d374f18bef8b678f1a2e44cc769e6ee5486acd8dc4312000f56ce513')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('ce54143051b0372226bebd48c1e5d8ec0a2c92466ec92e7d989631a5a9adb042')
 
 _rust_env() {
     # La cible Windows n’est pas fournie par le paquet rust d’Arch.
@@ -34,8 +32,6 @@ _rust_env() {
 
 prepare() {
     cd "$pkgname-$pkgver"
-    # Test de la 0.4.1 indépendant de la disposition du code compilé sur Arch.
-    patch -Np1 -i "$srcdir/test-comparaison.patch"
     _rust_env
     rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update \
         --target x86_64-pc-windows-gnu
