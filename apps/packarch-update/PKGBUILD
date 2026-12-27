@@ -8,6 +8,7 @@
 # orphan, Flatpak unused and cached packages removed without confirmation
 # (AskCleanup option, 5.0.2); mirrors ranking (--mirrors, "Classer les miroirs"
 # menu of the applet) and updates applied when the check times out (5.0.3).
+# Validate CachyOS mirrors before using them and offer interactive repair (5.0.4).
 # Replaces cachy-update (same tool, installed as "arch-update"), removed after
 # the transaction by packarch-update.install; its configuration file
 # ~/.config/arch-update/arch-update.conf is taken over at the first run. Like cachy-update, the systray applet starts with every
@@ -15,13 +16,13 @@
 # user by packarch-system-settings.
 
 pkgname=packarch-update
-pkgver=5.0.3
+pkgver=5.0.4
 pkgrel=1
 pkgdesc="Update notifier & applier of Packarch, with a systray applet (fork of Cachy-Update / Arch-Update)"
 arch=('x86_64')
 url="https://github.com/packarch/packarch-update"
 license=('GPL-3.0-or-later')
-depends=('bash' 'systemd' 'pacman' 'pacman-contrib' 'archlinux-contrib' 'curl' 'fakeroot'
+depends=('bash' 'python' 'systemd' 'pacman' 'pacman-contrib' 'archlinux-contrib' 'curl' 'fakeroot'
          'util-linux' 'htmlq' 'diffutils' 'hicolor-icon-theme' 'glibc' 'libgcc' 'glib2'
          'xdg-utils')
 makedepends=('cargo' 'scdoc')

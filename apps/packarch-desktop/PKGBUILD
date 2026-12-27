@@ -121,9 +121,12 @@
 #           their shape (dialogs of Imagine from its AppImage); frames drawn
 #           just before the vblank, applications one frame closer to the
 #           pointer (<core><lowLatency>no</lowLatency></core> to go back)
+# 1.4.25-1: keep oversized Wayland windows within the available area on
+#           opening and when first restored after starting maximized
+#           (Firefox and Ghostty with top and bottom Waybar panels)
 
 pkgname=packarch-desktop
-pkgver=1.4.24
+pkgver=1.4.25
 pkgrel=1
 pkgdesc="Wayland stacking compositor of the Packarch desktop (packarch)"
 arch=('x86_64')

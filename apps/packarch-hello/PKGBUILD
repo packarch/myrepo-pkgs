@@ -1,14 +1,15 @@
 # Maintainer: Fabrice Corraire <antidote1911@gmail.com>
 
 pkgname=packarch-hello
-pkgver=1.2.5
+pkgver=1.2.6
 pkgrel=1
 pkgdesc="Welcome screen for Packarch (fork of CachyOS Hello)"
 arch=('x86_64')
 url="https://github.com/packarch/packarch-hello"
 license=('GPL-3.0-or-later')
 depends=('gcc-libs' 'glib2' 'glibc' 'gtk3' 'libusb' 'pciutils' 'procps-ng')
-optdepends=('packarch-pi: "Install Apps" button')
+optdepends=('packarch-pi: "Install Apps" button'
+            'packarch-update>=5.0.4: Check signatures when ranking CachyOS mirrors')
 # clang: bindgen of the chwd crates (libpci-c-sys, libusb-c-sys)
 makedepends=('cargo' 'clang' 'git')
 # Replaces CachyOS Hello on Packarch systems (both would start at login)
