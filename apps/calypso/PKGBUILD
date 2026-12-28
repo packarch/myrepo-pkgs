@@ -1,6 +1,6 @@
 # Maintainer: Antidote1911
 pkgname=calypso
-pkgver=0.3.4
+pkgver=0.3.5
 pkgrel=1
 pkgdesc="Gestionnaire de fichiers Linux à deux volets avec aperçu, recherche de doublons et synchronisation"
 arch=('x86_64')
@@ -38,7 +38,7 @@ makedepends=('cargo' 'pkgconf')
 checkdepends=('desktop-file-utils' 'ttf-dejavu' '7zip')
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f84176eefe60f08eb613bc8a98eb7e412cb3168d26f7385af50aab934d3a8a80')
+sha256sums=('0b425ed0022ac22fef31cad5efca90f46804cb8590308be5d8f7594c0a7c4354')
 
 prepare() {
     cd "$pkgname-$pkgver"
