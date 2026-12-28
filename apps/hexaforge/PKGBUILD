@@ -1,12 +1,11 @@
 # Maintainer: Antidote1911
 pkgname=hexaforge
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Éditeur hexadécimal avec vue texte, inspection de données et comparaison de fichiers"
 arch=('x86_64')
 url="https://github.com/Antidote1911/hexaforge"
-# Le projet ne précise pas encore sa licence.
-license=('LicenseRef-Unknown')
+license=('GPL-3.0-only')
 # winit et glutin chargent les bibliothèques graphiques à l’exécution.
 depends=('glibc' 'libgcc' 'libstdc++' 'alsa-lib' 'libglvnd' 'libx11' 'libxcb'
          'libxcursor' 'libxi' 'libxrandr' 'libxrender' 'libxkbcommon'
@@ -20,7 +19,7 @@ makedepends=('cargo' 'pkgconf')
 checkdepends=('python' 'ttf-dejavu')
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4b7cc6d6b3a7c15a6621213ec4580664671016b64c2d98aa3e96e0ff59046ff7')
+sha256sums=('031436fa83c85ec70f2411129ecf58ef4b72f61194a895df9eace6e323225dab')
 
 prepare() {
     cd "$pkgname-$pkgver"
