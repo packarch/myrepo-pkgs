@@ -1,6 +1,6 @@
 # Maintainer: Antidote1911
 pkgname=calypso
-pkgver=0.3.3
+pkgver=0.3.4
 pkgrel=1
 pkgdesc="Gestionnaire de fichiers Linux à deux volets avec aperçu, recherche de doublons et synchronisation"
 arch=('x86_64')
@@ -12,6 +12,9 @@ depends=('glibc' 'libgcc' 'xz' 'libglvnd' 'libx11' 'libxcb' 'libxcursor' 'libxi'
          'libxrender' 'libxrandr' 'libxkbcommon' 'libxkbcommon-x11' 'wayland'
          'glib2' 'hicolor-icon-theme' 'shared-mime-info' 'xdg-utils')
 optdepends=('xdg-terminal-exec: ouvrir le terminal du bureau'
+            'sudo: ouvrir ou modifier un fichier en administrateur'
+            'geany: éditer les fichiers texte en administrateur'
+            'udisks2: monter les images ISO en lecture seule'
             'gvfs: accès aux volumes et aux dossiers distants'
             'gvfs-smb: partages Windows et Samba'
             'gvfs-mtp: accès aux téléphones'
@@ -35,7 +38,7 @@ makedepends=('cargo' 'pkgconf')
 checkdepends=('desktop-file-utils' 'ttf-dejavu' '7zip')
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('df2305cb7ffb03a06056ceb20bd13f22e1f60329405e5f3bc5fcfec5333a704d')
+sha256sums=('f84176eefe60f08eb613bc8a98eb7e412cb3168d26f7385af50aab934d3a8a80')
 
 prepare() {
     cd "$pkgname-$pkgver"
