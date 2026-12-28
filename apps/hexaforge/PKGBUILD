@@ -1,0 +1,50 @@
+# Maintainer: Antidote1911
+pkgname=hexaforge
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Éditeur hexadécimal avec vue texte, inspection de données et comparaison de fichiers"
+arch=('x86_64')
+url="https://github.com/Antidote1911/hexaforge"
+# Le projet ne précise pas encore sa licence.
+license=('LicenseRef-Unknown')
+# winit et glutin chargent les bibliothèques graphiques à l’exécution.
+depends=('glibc' 'libgcc' 'libstdc++' 'alsa-lib' 'libglvnd' 'libx11' 'libxcb'
+         'libxcursor' 'libxi' 'libxrandr' 'libxrender' 'libxkbcommon'
+         'libxkbcommon-x11' 'wayland' 'xdg-utils' 'xdg-desktop-portal'
+         'hicolor-icon-theme' 'desktop-file-utils' 'shared-mime-info')
+optdepends=('openssh: ouverture de fichiers distants par SFTP'
+            'cups: impression de documents'
+            'clang: formatage du code avec clang-format'
+            'file: identification de formats supplémentaires')
+makedepends=('cargo' 'pkgconf')
+checkdepends=('python' 'ttf-dejavu')
+options=('!debug' '!lto')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('4b7cc6d6b3a7c15a6621213ec4580664671016b64c2d98aa3e96e0ff59046ff7')
+
+prepare() {
+    cd "$pkgname-$pkgver"
+    RUSTUP_TOOLCHAIN=stable cargo fetch --locked --target x86_64-unknown-linux-gnu
+}
+
+build() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+    local -x RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=."
+    cargo build --release --frozen -p hexaforge
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+    local -x RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=."
+    [[ $(target/release/hexaforge --version) == "HexaForge $pkgver" ]]
+    cargo test --workspace --release --frozen
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    packaging/linux/install.sh "$pkgdir"
+    cp -r examples "$pkgdir/usr/share/doc/$pkgname/"
+    rm -f "$pkgdir/usr/share/doc/$pkgname/examples/dotnet/.gitignore"
+}
