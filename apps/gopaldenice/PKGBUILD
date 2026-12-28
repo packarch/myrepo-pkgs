@@ -1,6 +1,6 @@
 # Maintainer: Antidote1911
 pkgname=gopaldenice
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Gopal de Nice – Panique à Marseille, jeu d’action et de plateformes"
 arch=('x86_64')
@@ -14,7 +14,7 @@ makedepends=('cargo' 'pkgconf')
 checkdepends=('desktop-file-utils')
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('286ed0b55aab3c85d8fbb68eb7d08f9680e8e996231c800989eb6711ab5d9948')
+sha256sums=('4d3db7282adde2fde44a79422e2f3d8b1359748746166101392c60b3f6d8d001')
 
 prepare() {
     cd "$pkgname-$pkgver"
