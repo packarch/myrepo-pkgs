@@ -54,8 +54,8 @@ sur l'AUR : `aur/cryptyrust`). Pour en ajouter une : créer
 `…/archive/refs/tags/v${pkgver}.tar.gz` pour les tags `vX.Y.Z` ou
 `…/archive/refs/tags/${pkgver}.tar.gz` pour les tags `X.Y.Z`.
 
-Gopal de Nice et Venom n’ont pas encore de tag. Leurs recettes fixent le
-commit dans `_commit`. `./update.sh --apps` les conserve tels quels. Pour
+Venom n’a pas encore de tag. Sa recette fixe le
+commit dans `_commit`. `./update.sh --apps` le conserve tel quel. Pour
 changer de commit, mettre à jour `_commit`, `pkgver` ou `pkgrel` et vérifier
 l’empreinte de la nouvelle archive. Pour HashCalc, le tag `v0.4.1` ne
 contient pas de `Cargo.lock`, donc la recette en fournit un.
