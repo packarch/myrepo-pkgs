@@ -1,13 +1,14 @@
 # Maintainer: Antidote1911
 pkgname=dollydbg
 pkgver=0.5.25
-pkgrel=1
+pkgrel=2
 pkgdesc='Débogueur et éditeur de mémoire x86/x64 pour Linux et les jeux Windows (Wine), Qt 6, assistant et scripts Lua'
 arch=('x86_64')
 url="https://github.com/Antidote1911/dollydbg"
 license=('GPL-3.0-or-later')
-depends=('qt6-base' 'qt6-svg' 'capstone' 'lua' 'elfutils' 'z3')
-# z3 : solveur de lab.solve()
+# makepkg relève la version de libz3.so utilisée par lab.solve() pour que
+# pacman détecte un changement d'ABI avant la mise à jour de Z3.
+depends=('qt6-base' 'qt6-svg' 'capstone' 'lua' 'elfutils' 'z3' 'libz3.so')
 # git : Qt Advanced Docking System (FetchContent) ; mingw-w64-gcc : stub des trainers Windows (.exe)
 makedepends=('cmake' 'ninja' 'git' 'mingw-w64-gcc')
 optdepends=('qt6-translations: boutons et dialogues standard en français'
@@ -18,7 +19,7 @@ optdepends=('qt6-translations: boutons et dialogues standard en français'
 options=('!strip' '!debug')
 install=dollydbg.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('29de87b2c1176ddbea6237aad02a7b6055572425dd6d3c778b3a855612c9b20b')
 
 build() {
     cmake -B build -S "$pkgname-$pkgver" -G Ninja \
@@ -27,6 +28,10 @@ build() {
         -DDOLLYDBG_BUILD_TESTS=OFF \
         -DDOLLYDBG_BUILD_EXAMPLE_PLUGINS=OFF
     cmake --build build
+}
+
+check() {
+    QT_QPA_PLATFORM=offscreen build/dollydbg --self-test --clean-settings
 }
 
 package() {
