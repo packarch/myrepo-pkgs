@@ -1,6 +1,6 @@
 # Maintainer: Antidote1911
 pkgname=rustine
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Studio de création de patchs autonomes pour Linux et Windows"
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=('rustup' 'mingw-w64-gcc')
 checkdepends=('ttf-dejavu' 'desktop-file-utils')
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ce54143051b0372226bebd48c1e5d8ec0a2c92466ec92e7d989631a5a9adb042')
+sha256sums=('bcccbfc7b15fe57643eeb66e8e5ad0e0df4880dc6204bec581f533fcd950bac6')
 
 _rust_env() {
     # La cible Windows n’est pas fournie par le paquet rust d’Arch.
@@ -34,8 +34,8 @@ prepare() {
     cd "$pkgname-$pkgver"
     _rust_env
     rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update \
-        --target x86_64-pc-windows-gnu
-    cargo fetch --locked --target x86_64-unknown-linux-gnu --target x86_64-pc-windows-gnu
+        --target x86_64-unknown-linux-musl --target x86_64-pc-windows-gnu
+    cargo fetch --locked --target x86_64-unknown-linux-gnu --target x86_64-unknown-linux-musl --target x86_64-pc-windows-gnu
 }
 
 build() {
