@@ -1,6 +1,6 @@
 # Maintainer: Antidote1911
 pkgname=rustine
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Studio de création de patchs autonomes pour Linux et Windows"
 arch=('x86_64')
@@ -17,7 +17,7 @@ makedepends=('rustup' 'mingw-w64-gcc' 'cmake' 'ninja')
 checkdepends=('ttf-dejavu' 'desktop-file-utils')
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('918f5a3ee064e122ca26dce983965082ef6c0af1d495bad011872b2ca15dd68c')
+sha256sums=('245836d8fb3c0ba029d64aa6f4c01a315eb45c3d51ba592d2d7c1b9816bdca15')
 
 _rust_env() {
     # La cible Windows n’est pas fournie par le paquet rust d’Arch.
