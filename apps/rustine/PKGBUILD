@@ -1,25 +1,23 @@
 # Maintainer: Antidote1911
 pkgname=rustine
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Studio de création de patchs autonomes pour Linux et Windows"
 arch=('x86_64')
 url="https://github.com/Antidote1911/rustine"
 license=('GPL-3.0-only')
-# winit et glutin chargent les bibliothèques graphiques à l’exécution.
-depends=('glibc' 'libgcc' 'libglvnd' 'libx11' 'libxcursor' 'libxi' 'libxrender'
-         'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'hicolor-icon-theme'
-         'xdg-utils' 'xdg-desktop-portal')
-optdepends=('zenity: sélection de fichiers sans portail de bureau'
+depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'qt6-svg' 'qt6-translations'
+         'hicolor-icon-theme' 'xdg-utils')
+optdepends=('xdg-desktop-portal: sélecteurs de fichiers du bureau'
             'libpulse: lecture de la musique avec pacat'
             'pipewire-audio: lecture de la musique avec pw-cat'
             'alsa-utils: lecture de la musique avec aplay'
             'upx: compression des patchs')
-makedepends=('rustup' 'mingw-w64-gcc')
+makedepends=('rustup' 'mingw-w64-gcc' 'cmake' 'ninja')
 checkdepends=('ttf-dejavu' 'desktop-file-utils')
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d58a288aeede0e5349dbb32c859275b643473ef751f57b6c01253124026a1087')
+sha256sums=('918f5a3ee064e122ca26dce983965082ef6c0af1d495bad011872b2ca15dd68c')
 
 _rust_env() {
     # La cible Windows n’est pas fournie par le paquet rust d’Arch.
@@ -50,6 +48,7 @@ check() {
     desktop-file-validate packaging/rustine.desktop
     [[ $(target/release/rustine --version) == "rustine $pkgver" ]]
     cargo test --workspace --release --frozen
+    studio/tests/run.sh
 }
 
 package() {
