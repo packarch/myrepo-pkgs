@@ -1,6 +1,6 @@
 # Maintainer: Antidote1911
 pkgname=hexaforge
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Éditeur hexadécimal avec vue texte, inspection de données et comparaison de fichiers"
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=('cargo' 'pkgconf')
 checkdepends=('python' 'ttf-dejavu')
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('031436fa83c85ec70f2411129ecf58ef4b72f61194a895df9eace6e323225dab')
+sha256sums=('6bf6e31224411a4b99d6ccf11ef8424fde10b350fbaafed450d58c18282e8fab')
 
 prepare() {
     cd "$pkgname-$pkgver"
