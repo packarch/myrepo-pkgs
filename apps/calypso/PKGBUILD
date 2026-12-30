@@ -1,7 +1,7 @@
 # Maintainer: Antidote1911
 pkgname=calypso
 pkgver=0.3.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Gestionnaire de fichiers Linux à deux volets avec aperçu, recherche de doublons et synchronisation"
 arch=('x86_64')
 url="https://github.com/Antidote1911/calypso"
@@ -40,8 +40,18 @@ options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('0b425ed0022ac22fef31cad5efca90f46804cb8590308be5d8f7594c0a7c4354')
 
+# Repli des branches hors du chemin actif, intégré après le tag v0.3.5.
+if [[ $pkgver == 0.3.5 ]]; then
+    _tree_commit=b6a9c0ee9ead2df100aa33a50fdf118349197e59
+    source+=("$url/commit/$_tree_commit.diff")
+    sha256sums+=('eda7149bbf93e21e95a838a7394d162d63450dff0534e6b646098ed408ed6afb')
+fi
+
 prepare() {
     cd "$pkgname-$pkgver"
+    if [[ -n ${_tree_commit:-} ]]; then
+        patch -Np1 --fuzz=0 < "$srcdir/$_tree_commit.diff"
+    fi
     RUSTUP_TOOLCHAIN=stable cargo fetch --locked --target x86_64-unknown-linux-gnu
 }
 
