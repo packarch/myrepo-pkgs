@@ -2,18 +2,18 @@
 
 pkgname=packarch-rmatrix
 _name=rmatrix
-pkgver=3.0.0
+pkgver=4.0.0
 pkgrel=1
-pkgdesc="Rust port of a curses-based 'Matrix'-like screen"
+pkgdesc="Pluie de caractères animée dans le terminal"
 arch=('x86_64')
 url="https://github.com/Antidote1911/rmatrix"
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'glibc')
+depends=('libgcc' 'glibc')
 makedepends=('cargo')
-provides=("rmatrix")
+provides=("rmatrix=$pkgver")
 conflicts=('rmatrix')
-source=("$_name-$pkgver.tar.gz::https://github.com/Antidote1911/${_name}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('SKIP')
+source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('04492a917ae6050b7f2b88aa6903616435792a693447f79d5626db016a45865f')
 
 prepare() {
   cd "$_name-$pkgver"
@@ -25,18 +25,25 @@ build() {
   cd "$_name-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=."
   cargo build --release --frozen
 }
 
 check() {
   cd "$_name-$pkgver"
-  export RUSTUP_TOOLCHAIN=stable
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+  export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=."
+  [[ $(target/release/rmatrix --version) == "rmatrix $pkgver" ]]
   cargo test --release --frozen
 }
 
 package() {
   cd "$_name-$pkgver"
-  # The crate is named r-matrix: the command stays rmatrix
-  install -Dm755 "target/release/r-matrix" "$pkgdir/usr/bin/rmatrix"
+  local bin=target/release/rmatrix
+  install -Dm755 "$bin" "$pkgdir/usr/bin/rmatrix"
   install -Dm644 "README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  "$bin" --man | install -Dm644 /dev/stdin "$pkgdir/usr/share/man/man1/rmatrix.1"
+  "$bin" --completions bash | install -Dm644 /dev/stdin "$pkgdir/usr/share/bash-completion/completions/rmatrix"
+  "$bin" --completions fish | install -Dm644 /dev/stdin "$pkgdir/usr/share/fish/vendor_completions.d/rmatrix.fish"
+  "$bin" --completions zsh | install -Dm644 /dev/stdin "$pkgdir/usr/share/zsh/site-functions/_rmatrix"
 }
